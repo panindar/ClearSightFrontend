@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Dark mode by default for premium analytics feel */
+  --bg-base: #0f172a; /* Slate 900 */
+  --bg-surface: rgba(30, 41, 59, 0.7); /* Slate 800 with opacity */
+  --bg-surface-hover: rgba(51, 65, 85, 0.8);
+
+  --text-primary: #f8fafc; /* Slate 50 */
+  --text-secondary: #94a3b8; /* Slate 400 */
+  --text-muted: #64748b;
+
+  --accent-primary: #3b82f6; /* Blue 500 */
+  --accent-secondary: #8b5cf6; /* Violet 500 */
+  --accent-glow: rgba(59, 130, 246, 0.5);
+
+  --border-color: rgba(148, 163, 184, 0.1);
+  --border-glow: rgba(255, 255, 255, 0.05);
+
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --glass-blur: 16px;
+
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --transition-fast: 0.2s ease;
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Subtle animated gradient background */
+  background: radial-gradient(circle at top left, #1e1b4b, var(--bg-base) 40%),
+              radial-gradient(circle at bottom right, #0f172a, var(--bg-base) 60%);
+  background-attachment: fixed;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--border-glow);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+  transition: all var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Micro-interactions */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px var(--accent-glow);
+  filter: brightness(1.1);
+}
+.no-print {
+  display: block; /* Default visible */
+}
+
+/* ── Global Pure CSS Print Strategy ── */
+@media print {
+  @page {
+    size: landscape;
+    margin: 1cm;
+  }
+  
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Universal UI Suppression */
+  /* This covers Sidebar, TopNavbar, Assistant, and Library Toolbars */
+  nav, 
+  aside, 
+  header, 
+  .sidebar, 
+  .top-navbar, 
+  .topbar,
+  .explorer-sidebar, 
+  .no-print, 
+  .chart-card-actions, 
+  .toolbar-row,
+  .editor-area,
+  .ai-assistant-container,
+  .page-header:not(.print-only) {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Force content expansion */
+  #root, 
+  .layout-container, 
+  .main-content, 
+  .page-content, 
+  .dashboard-page, 
+  .explorer-container, 
+  .explorer-main, 
+  .charts-grid-container {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  /* Chart Card Normalization */
+  .chart-card {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 2cm !important;
+    border: none !important;
+    background: white !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Recharts Hardening */
+  .recharts-responsive-container {
+    height: 500px !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  .recharts-text {
+    fill: #000000 !important;
+    font-weight: 700 !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}

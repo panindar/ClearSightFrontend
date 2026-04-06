@@ -1,0 +1,284 @@
+:root {
+  --chart-text: rgba(255, 255, 255, 0.7);
+  --chart-axis: rgba(255, 255, 255, 0.15);
+}
+
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-header h1 {
+  font-size: 1.75rem;
+  color: var(--text-primary);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.dashboard-page {
+  padding: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Sync with Explorer print view */
+.print-view-root {
+  background: #ffffff !important;
+  color: #000000 !important;
+  display: block !important;
+  padding: 2cm !important;
+}
+
+.stat-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-card h3 {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-trend {
+  font-size: 0.85rem;
+  color: #10b981; /* Emerald 500 */
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+  width: max-content;
+}
+
+.charts-area {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.chart-placeholder {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.placeholder-viz {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+@media print {
+  /* 1. Global Setup & Anti-Animation */
+  * {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  :root {
+    --chart-text: #1e293b !important;
+    --chart-axis: #334155 !important;
+  }
+
+  @page {
+    size: landscape;
+    margin: 1cm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  /* 2. Breadcrumb Whitelisting Strategy */
+  body * {
+    visibility: hidden !important;
+  }
+
+  html, body, #root, 
+  .layout-container, 
+  .main-content, 
+  .page-content, 
+  .dashboard-page, 
+  .dashboard-main, 
+  .dashboard-grid,
+  .chart-card.print-active,
+  .chart-card.print-active * {
+    visibility: visible !important;
+    display: block !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 1 !important;
+    background: transparent !important;
+  }
+
+  .chart-card.print-active {
+    width: 100% !important;
+    padding: 1cm !important;
+    background: white !important;
+  }
+
+  /* 3. Explicitly Hide Sibling UI */
+  .sidebar, 
+  .topbar, 
+  .no-print, 
+  .page-header, 
+  .glass-panel:not(.print-active),
+  .ai-toggle-btn,
+  .ai-assistant-panel {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  /* 4. Chart Hardening */
+  .chart-container {
+    display: block !important;
+    width: 100% !important;
+    height: 500px !important;
+    margin-bottom: 30px !important;
+    visibility: visible !important;
+    overflow: visible !important;
+  }
+
+  .recharts-main-container,
+  .recharts-responsive-container {
+    display: block !important;
+    height: 100% !important;
+    width: 100% !important;
+    visibility: visible !important;
+    overflow: visible !important;
+  }
+
+  .recharts-surface {
+    overflow: visible !important;
+  }
+
+  /* 5. Text and Axis Contrast */
+  .recharts-text,
+  .recharts-legend-item-text,
+  .recharts-cartesian-axis-tick-value,
+  .chart-label-text,
+  .recharts-label {
+    fill: #1e293b !important;
+    color: #1e293b !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    font-size: 11px !important;
+  }
+
+  .recharts-cartesian-axis-line,
+  .recharts-cartesian-axis-tick-line {
+    stroke: #334155 !important;
+    stroke-width: 2px !important;
+    visibility: visible !important;
+  }
+
+  /* 6. Formatting descriptions */
+  .chart-card.print-active .chart-description-area {
+    margin-top: 20px !important;
+    padding: 15px !important;
+    border-top: 1px solid #eee !important;
+    visibility: visible !important;
+  }
+
+  .chart-card.print-active .chart-description-area textarea {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    font-size: 1rem !important;
+    width: 100% !important;
+    visibility: visible !important;
+  }
+
+  .chart-card.print-active p {
+    color: #64748b !important;
+    visibility: visible !important;
+  }
+
+  /* 7. Table Hardening */
+  .explorer-table-container,
+  table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-top: 20px !important;
+    background: white !important;
+    color: black !important;
+    visibility: visible !important;
+  }
+
+  th, td {
+    border: 1px solid #e2e8f0 !important;
+    padding: 8px !important;
+    color: black !important;
+    background: white !important;
+    visibility: visible !important;
+  }
+}
+
+/* 4. Manual Trigger Preparation Styles */
+html.is-printing body * {
+  visibility: hidden !important;
+}
+
+html.is-printing #root, 
+html.is-printing .layout-container, 
+html.is-printing .main-content, 
+html.is-printing .page-content, 
+html.is-printing .dashboard-page, 
+html.is-printing .dashboard-main, 
+html.is-printing .dashboard-grid,
+html.is-printing .chart-card.print-active,
+html.is-printing .chart-card.print-active * {
+  visibility: visible !important;
+  display: block !important;
+  opacity: 1 !important;
+  background: white !important;
+  color: black !important;
+  animation: none !important;
+}
