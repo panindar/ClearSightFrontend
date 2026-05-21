@@ -48,6 +48,9 @@ interface AppState {
   activeProviders: { openai: boolean; anthropic: boolean; groq: boolean; gemini: boolean };
   setActiveProviders: (providers: any) => void;
   
+  excludeOutliers: boolean;
+  setExcludeOutliers: (status: boolean) => void;
+  
   isPrinting: boolean;
   setIsPrinting: (status: boolean) => void;
 }
@@ -124,6 +127,9 @@ export const useAppStore = create<AppState>()(
       setPreferredProvider: (provider) => set({ preferredProvider: provider }),
       activeProviders: { openai: false, anthropic: false, groq: false, gemini: false },
       setActiveProviders: (providers) => set({ activeProviders: providers }),
+      
+      excludeOutliers: false,
+      setExcludeOutliers: (status) => set({ excludeOutliers: status }),
       
       isPrinting: false,
       setIsPrinting: (status) => set({ isPrinting: status }),
